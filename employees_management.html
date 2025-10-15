@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lácteos La Vaquita - Gestión de Empleados</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <img src="1m.png" alt="Logo Lácteos La Vaquita" class="logo">
+            <h1>Lácteos La Vaquita</h1>
+        </div>
+        <nav class="nav">
+            <a href="index.html">Inicio</a>
+            <a href="data_entry.html">Ingreso de Datos</a>
+            <a href="products_management.html">Productos</a>
+            <a href="employees_management.html" class="active">Empleados</a>
+            <a href="stores_management.html">Tiendas</a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+        <section id="employees-page" class="page">
+            <h2>Gestión de Empleados [cite: 5]</h2>
+            <div id="employee-list-container">
+                </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Initial load for this page
+        document.addEventListener('DOMContentLoaded', () => {
+            displayData('employee');
+        });
+    </script>
+    <footer>
+    <div class="footer-container">
+        <div class="footer-section contact-info">
+            <h3>Contáctenos</h3>
+           <p>Correo electronico: lacteos7la1vaquita@.com</p>
+           <p>Teléfono: (+502) 94725461</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Lacteos la vaquita. Todos los derechos reservados.</p>
+    </div>
+</footer>
+</body>
+</html>

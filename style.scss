@@ -1,0 +1,266 @@
+/* -------------------------------------- */
+/* 1. Variables and Mixins */
+/* -------------------------------------- */
+$primary-color: #A00000; // Deep Red (Lácteos La Vaquita color)
+$secondary-color: #F8F8F8; // Off-White for backgrounds
+$accent-color: #FFC300; // Yellow (from the logo circle)
+$text-color: #333;
+$font-stack: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+/* 2. Base Styles (SOLO ESTE BLOQUE DEBE EXISTIR) */
+/* -------------------------------------- */
+body {
+    font-family: $font-stack;
+    margin: 0;
+    padding: 0;
+    background-color: $secondary-color;
+    color: $text-color;
+    
+    // Propiedades ESENCIALES para el footer
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 4. Main Content and Page Layout */
+/* -------------------------------------- */
+main#app-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    
+    // --- CÓDIGO FALTANTE PARA EL FOOTER ---
+    flex-grow: 1;
+    // --------------------------------------
+
+    .page {
+        padding: 20px 0;
+        // ...
+    }
+}
+
+@mixin button-style($bg-color, $hover-color) {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    background-color: $bg-color;
+    color: white;
+
+    &:hover {
+        background-color: $hover-color;
+    }
+}
+
+/* -------------------------------------- */
+/* 3. Header and Navigation */
+/* -------------------------------------- */
+.header {
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .logo-container {
+        display: flex;
+        align-items: center;
+        h1 {
+            margin-left: 10px;
+            color: $primary-color;
+            font-size: 1.5em;
+        }
+        .logo {
+            height: 50px; // Adjust logo size
+        }
+    }
+
+    .nav a {
+        color: $primary-color;
+        text-decoration: none;
+        padding: 10px 15px;
+        margin-left: 10px;
+        border-bottom: 2px solid transparent;
+
+        &:hover {
+            border-bottom: 2px solid $primary-color;
+            color: darken($primary-color, 10%);
+        }
+    }
+}
+
+/* -------------------------------------- */
+/* 4. Main Content and Page Layout */
+/* -------------------------------------- */
+main#app-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+
+    .page {
+        padding: 20px 0;
+        
+        &.hidden {
+            display: none;
+        }
+        
+        h2 {
+            color: $primary-color;
+            border-bottom: 2px solid $accent-color;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+    }
+}
+
+/* -------------------------------------- */
+/* 5. Forms and Tables */
+/* -------------------------------------- */
+input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button[type="submit"] {
+    @include button-style($primary-color, darken($primary-color, 10%));
+    width: 100%;
+    margin-top: 10px;
+}
+
+// Table styling
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+
+    th, td {
+        border: 1px solid #ddd;
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background-color: $primary-color;
+        color: white;
+    }
+}
+
+.delete-btn {
+    @include button-style(red, darken(red, 10%)); // Specific style for delete
+    padding: 5px 10px;
+    width: auto;
+}
+
+// Search and Purchase forms
+.search-container {
+    margin-bottom: 15px;
+    #search-input-product { width: 30%; } // Example
+}
+
+#purchase-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+
+    button {
+        grid-column: 1 / -1; // Span all columns
+        @include button-style(darken($primary-color, 5%), darken($primary-color, 15%));
+    }
+}
+
+// Shipping Note
+#shipping-note-details {
+    padding: 15px;
+    background-color: lighten($accent-color, 40%);
+    border: 1px solid $accent-color;
+    border-radius: 5px;
+    h3 {
+        color: $primary-color;
+        font-size: 1.8em;
+        margin-top: 10px;
+    }
+}
+
+/* -------------------------------------- */
+/* 6. Hero Image Element (Banner como IMG) */
+/* -------------------------------------- */
+.hero-image-element {
+    width: 100%;             /* Ocupa todo el ancho del contenedor padre */
+    height: 450px;           /* Fija la altura del banner */
+    object-fit: cover;       /* CRUCIAL: Asegura que la imagen cubra el área (450px) sin distorsionarse, recortando los bordes si es necesario. */
+    
+    display: block;          /* Elimina cualquier espacio adicional que pueda dejar el img */
+    
+    margin-top: 20px;
+    margin-bottom: 20px; 
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2); 
+}
+
+/* El resto de tu footer va aquí... */
+
+
+footer {
+    background-color: #272525;
+    color: #f4f4f4;
+    padding: 2rem 1rem;
+    font-size: 0.9rem;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-section h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #be0202c7;
+    border-bottom: 2px solid #be0202c7;
+    padding-bottom: 5px;
+}
+
+.footer-section p, .footer-section a {
+    color: #ddd;
+    text-decoration: none;
+    line-height: 1.8;
+}
+
+.footer-section a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #444;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
